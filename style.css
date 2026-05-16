@@ -62,7 +62,7 @@ form {
 
 .error {
     display: none;
-    font-size: 12px;
+    font-size: 1rem;
     font-weight: 500;
     color: rgba(212, 158, 164);
 }
