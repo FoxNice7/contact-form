@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+
+  <title>Frontend Mentor | Contact form</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&family=Overpass:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100;1,100&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <main>
+    <section class="main-container">
+      <div class="contact-title">
+        Contact Us
+      </div>
+      <form>
+        <div class="names">
+          <div class="name">
+            <label for="fname">First Name</label>
+            <input type="text" name="fname" id="fname" class="req" required>
+            <div class="error" id="fname-error-required">This field is required</div>
+          </div>
+          <div class="name">
+            <label for="lname">Last Name</label>
+            <input type="text" name="lname" id="lname" class="req">
+            <div class="error" id="lname-error-required">This field is required</div>
+          </div>
+        </div>
+        <div class="email">
+          <label for="email">Email Address</label>
+          <input type="email" name="email" id="email" class="req">
+          <div class="error" id="email-error-valid"> Please enter a valid email address</div>
+          <div class="error" id="email-error-required">This field is required</div>
+        </div>
+
+        <div class="query">
+          <label for="query-type">Query Type</label>
+          <div class="query-type">
+            <div class="type">
+              <div class="custom-radio" onclick="selectOption(1)">
+                <img src="assets/images/icon-radio-selected.svg" alt="radio 1" id="option-1">
+              </div>
+              General Enquiry
+            </div>
+            <div class="type">
+              <div class="custom-radio" onclick="selectOption(2)">
+                <img src="assets/images/icon-radio-selected.svg" alt="radio 2" id="option-2">
+              </div>
+              Support Request
+            </div>
+          </div>
+        </div>
+        <div class="error" id="query-error-select"> Please select a query type</div>
+
+        <div class="message">
+          <label for="message">Message</label>
+          <textarea name="message" id="message" class="req" cols="10" rows="10"></textarea>
+          <div class="error" id="message-error-required">This field is required</div>
+        </div>
+
+        <div class="checkbox">
+          <div class="custom-checkbox" onclick="confirmCheckbox()">
+            <img src="assets/images/icon-checkbox-check.svg" alt="checkbox check" id="check">
+          </div>
+          I consent to being contacted by the team
+        </div>
+
+        <div class="error">To submit this form, please consent to being contacted</div>
+
+        <button type="button" class="submit-btn" onclick="validate()">Submit</button>
+
+      </form>
+
+      <div class="alert-message">
+        <div class="alert-success">
+          <img src="assets/images/icon-success-check.svg" alt="success">
+          Message Sent!
+        </div>
+        Thanks for completing the form. We'll be in touch soon!
+      </div>
+    </section>
+  </main>
+
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+    Coded by <a href="#">Your Name Here</a>.
+  </footer>
+
+  <script>
+
+    function validate() {
+      const objects = document.querySelectorAll(".req");
+
+      objects.forEach(element => {
+
+        if (element.name === "email") {
+          validEmail(element.value.trim()) ? document.getElementById(element.name + "-error-valid").style.display = "none" : document.getElementById(element.name + "-error-valid").style.display = "block";
+        }
+
+        if (element.value.trim() === "") {
+          document.getElementById(element.name + "-error-required").style.display = "block"
+        }
+        else {
+          document.getElementById(element.name + "-error-required").style.display = "none"
+        }
+        console.log(element.name);
+      });
+    }
+
+    function validEmail(email) {
+      const atPos = email.indexOf("@");
+      const dotPos = email.lastIndexOf(".");
+
+      return atPos > 0 && dotPos > atPos + 1 && dotPos < email.length - 1;
+    }
+
+    function selectOption(option) {
+      let selectRadio = document.getElementById("option-" + option);
+
+      if(selectRadio.style.display === "block"){
+        selectRadio.style.display = "none";
+      }else{
+        selectRadio.style.display = "block";
+      }
+    }
+
+    function confirmCheckbox(){
+      let checkbox = document.getElementById("check");
+
+       if(checkbox.style.display === "block"){
+        checkbox.style.display = "none";
+      }else{
+        checkbox.style.display = "block";
+      }
+    }
+
+  </script>
+
+
+</body>
+
+</html>
